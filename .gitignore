@@ -1,0 +1,33 @@
+# Binary
+qxti
+qxti.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+
+# Config (contains secrets)
+.qxti/
+!config.example.toml
+
+# Claude Code
+.claude/
+.omc/
