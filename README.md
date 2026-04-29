@@ -72,21 +72,21 @@ qxti --appkey "your-appkey-here" ip 8.8.8.8
 ## 使用示例
 
 ```bash
-# 查询 IP 威胁情报
+# 查询 IP 威胁情报（默认人类可读格式）
 qxti ip 8.8.8.8
 
-# 美化输出
-qxti ip 8.8.8.8 --pretty
+# 输出 JSON 到终端
+qxti ip 8.8.8.8 --json
 
-# 管道配合 jq
-qxti ip 8.8.8.8 | jq '.result'
+# 输出 JSON 到文件
+qxti ip 8.8.8.8 -o result.json
 
 # 批量 IOC 查询
 qxti ioc "8.8.8.8,1.1.1.1,example.com"
 
 # 漏洞查询
 qxti vuln --key CVE-2025-2783
-qxti vuln --key "chrome #poc" --severity high
+qxti vuln --key "chrome #poc" --severity high --json
 
 # 漏洞分页
 qxti vuln --key "sql注入" --cursor 3
@@ -122,7 +122,8 @@ qxti config show
 | 参数 | 说明 |
 |------|------|
 | `--appkey <key>` | 指定 API AppKey |
-| `--pretty` | 美化 JSON 输出 |
+| `--json` | 输出原始 JSON（默认为人类可读格式） |
+| `-o, --output <file>` | 输出 JSON 到文件 |
 | `-h, --help` | 显示帮助 |
 
 ## 错误码
